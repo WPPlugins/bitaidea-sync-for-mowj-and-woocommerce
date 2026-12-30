@@ -1,0 +1,459 @@
+/* Mowj Woo Sync admin screens. Plain CSS, no build step.
+   Logical properties throughout so the screens follow the site direction
+   (the shop admin is RTL/Persian) without a separate stylesheet.
+   Brand purple matches mowjapp.ir (#662483). */
+
+/* Vazirmatn — SIL Open Font License typeface (same family mowj.api
+   bundles for Persian reports; unlike the proprietary IRANSansWeb it
+   may be redistributed with a GPL plugin). FD variant = Persian digits. */
+@font-face {
+    font-family: 'Vazirmatn';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/Vazirmatn-Medium.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/Vazirmatn-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/Vazirmatn-Bold.woff2') format('woff2');
+}
+
+.mowj-woo {
+    --mowj-brand: #662483;
+    --mowj-brand-dark: #521c69;
+    --mowj-border: #e2e2ea;
+    --mowj-muted: #646970;
+
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    line-height: 1.7;
+}
+
+/* WP admin CSS pins headings to Arial/sans-serif; restore the brand font. */
+.mowj-woo h1,
+.mowj-woo h2,
+.mowj-woo h3,
+.mowj-woo h4 {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    line-height: 1.5;
+}
+
+.mowj-woo input,
+.mowj-woo select,
+.mowj-woo button,
+.mowj-woo textarea {
+    font-family: inherit;
+}
+
+.mowj-woo .button-primary {
+    background: var(--mowj-brand);
+    border-color: var(--mowj-brand);
+    border-radius: 6px;
+}
+
+.mowj-woo .button-primary:hover,
+.mowj-woo .button-primary:focus {
+    background: var(--mowj-brand-dark);
+    border-color: var(--mowj-brand-dark);
+}
+
+.mowj-woo :focus-visible {
+    outline: 2px solid var(--mowj-brand);
+    outline-offset: 1px;
+}
+
+.mowj-woo input[type="text"],
+.mowj-woo input[type="url"],
+.mowj-woo input[type="tel"],
+.mowj-woo input[type="search"],
+.mowj-woo input[type="number"],
+.mowj-woo select {
+    border-radius: 6px;
+    min-height: 32px;
+}
+
+/* Brand header + screen tabs */
+
+.mowj-woo .mowj-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: #fff;
+    border: 1px solid var(--mowj-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.mowj-woo .mowj-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mowj-woo .mowj-logo {
+    flex: none;
+    width: 44px;
+    height: 44px;
+}
+
+.mowj-woo .mowj-titleblock h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.mowj-woo .mowj-titleblock p {
+    margin: 2px 0 0;
+    color: var(--mowj-muted);
+}
+
+.mowj-woo .mowj-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-inline-start: auto;
+}
+
+.mowj-woo .mowj-tab {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #f0f0f1;
+    color: #50575e;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mowj-woo .mowj-tab:hover {
+    background: #e4e4e8;
+    color: #1d2327;
+}
+
+.mowj-woo .mowj-tab[aria-current="page"] {
+    background: var(--mowj-brand);
+    color: #fff;
+}
+
+/* Cards */
+
+.mowj-woo .mowj-card {
+    margin-top: 16px;
+    padding: 8px 20px 4px;
+    background: #fff;
+    border: 1px solid var(--mowj-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.mowj-woo .mowj-card > h2 {
+    font-size: 16px;
+}
+
+.mowj-woo .mowj-details th {
+    width: 180px;
+}
+
+/* Log filters + table */
+
+.mowj-woo .mowj-log-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.mowj-woo .mowj-logs {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mowj-woo .mowj-logs td {
+    vertical-align: top;
+}
+
+.mowj-woo .mowj-logs pre {
+    max-width: 520px;
+    margin: 6px 0 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.mowj-woo .mowj-level {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    background: #f0f0f1;
+    color: #50575e;
+}
+
+.mowj-woo .mowj-level-error {
+    background: #fcf0f1;
+    color: #8a2424;
+}
+
+.mowj-woo .mowj-level-warning {
+    background: #fcf9e8;
+    color: #7a5c00;
+}
+
+.mowj-woo .mowj-level-info {
+    background: #eaf4fc;
+    color: #0a4a6e;
+}
+
+.mowj-woo .mowj-level-debug {
+    background: #f0f0f1;
+    color: #50575e;
+}
+
+.mowj-woo .mowj-clear-logs {
+    margin-top: 16px;
+}
+
+.mowj-woo .mowj-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.mowj-woo .mowj-pagination .page-numbers {
+    display: inline-block;
+    min-width: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--mowj-border);
+    border-radius: 6px;
+    background: #fff;
+    color: #1d2327;
+    text-align: center;
+    text-decoration: none;
+}
+
+.mowj-woo .mowj-pagination a.page-numbers:hover {
+    border-color: var(--mowj-brand);
+    color: var(--mowj-brand);
+}
+
+.mowj-woo .mowj-pagination .current {
+    background: var(--mowj-brand);
+    border-color: var(--mowj-brand);
+    color: #fff;
+    font-weight: 700;
+}
+
+.mowj-woo .mowj-pagination .dots {
+    border: 0;
+    background: transparent;
+    color: var(--mowj-muted);
+}
+
+/* Section cards on the settings screen */
+
+.mowj-woo .mowj-section {
+    margin-top: 16px;
+    padding: 4px 20px 12px;
+    background: #fff;
+    border: 1px solid var(--mowj-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.mowj-woo .mowj-section h2 {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.mowj-woo .mowj-section .form-table th {
+    width: 220px;
+    padding-inline-end: 12px;
+}
+
+/* Status-at-a-glance strip */
+
+.mowj-woo .mowj-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.mowj-woo .mowj-status-card {
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid var(--mowj-border);
+    border-radius: 10px;
+    border-inline-start: 4px solid #c3c4c7;
+}
+
+.mowj-woo .mowj-status-card h2 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1d2327;
+    letter-spacing: 0;
+}
+
+.mowj-woo .mowj-status-card p {
+    margin: 4px 0;
+}
+
+.mowj-woo .mowj-status-card .mowj-status-meta {
+    color: var(--mowj-muted);
+    font-size: 12px;
+}
+
+.mowj-woo .mowj-status-ok {
+    border-inline-start-color: #00a32a;
+}
+
+.mowj-woo .mowj-status-warn {
+    border-inline-start-color: #dba617;
+}
+
+.mowj-woo .mowj-status-error {
+    border-inline-start-color: #d63638;
+}
+
+/* State pills */
+
+.mowj-woo .mowj-pill {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    background: #f0f0f1;
+    color: #50575e;
+}
+
+.mowj-woo .mowj-pill-ok {
+    background: #edfaef;
+    color: #00641a;
+}
+
+.mowj-woo .mowj-pill-warn {
+    background: #fcf9e8;
+    color: #7a5c00;
+    border: 1px solid #dba617;
+}
+
+.mowj-woo .mowj-pill-error {
+    background: #fcf0f1;
+    color: #8a2424;
+}
+
+/* Recent API/sync errors */
+
+.mowj-woo .mowj-recent-errors {
+    margin-top: 16px;
+    padding: 8px 16px;
+    background: #fcf0f1;
+    border: 1px solid #d63638;
+    border-radius: 10px;
+    border-inline-start: 4px solid #d63638;
+}
+
+.mowj-woo .mowj-recent-errors ul {
+    margin: 6px 0 10px;
+    padding-inline-start: 18px;
+    list-style: disc;
+}
+
+/* Dashboard */
+
+.mowj-woo .mowj-dashboard-hero h2 .mowj-pill {
+    vertical-align: middle;
+    margin-inline-start: 6px;
+}
+
+.mowj-woo .mowj-metric-value {
+    margin: 2px 0;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--mowj-brand);
+}
+
+.mowj-woo .mowj-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.mowj-woo .mowj-activity {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mowj-woo .mowj-activity li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.mowj-woo .mowj-activity li:last-child {
+    border-bottom: 0;
+}
+
+.mowj-woo .mowj-activity-message {
+    flex: 1 1 280px;
+}
+
+/* Tables should scroll instead of squeezing on narrow screens */
+@media screen and (max-width: 782px) {
+    .mowj-woo .mowj-header {
+        padding: 12px 14px;
+    }
+
+    .mowj-woo .mowj-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .mowj-woo .mowj-tabs {
+        margin-inline-start: 0;
+        width: 100%;
+    }
+
+    .mowj-woo .mowj-section {
+        padding-inline: 12px;
+        overflow-x: auto;
+    }
+
+    .mowj-woo .mowj-details th {
+        width: 130px;
+    }
+}
